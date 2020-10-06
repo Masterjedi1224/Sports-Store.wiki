@@ -20,5 +20,46 @@
       });
 
 # Create a Reducers file
+    import { ActionTypes } from "./Types";
+    
+    export const ShopReducer = ( storeData, action ) => {
+         switch( action.type ) {
+             case ActionTypes.DATA_LOAD:
+                   return {
+                       ...storeData, [ action.payload.dataType ] : action.payload.data
+                   }
+             default:
+                  return storeData|| {}
+          }
+     }
+
+# Create Data Store File:
+      import { createStore } from "redux";
+      import { ShopReducer } from "./ShopReducer";
+      
+      export const DataStore = createStore( ShopReducer );
+
+# Main App
    
+
+# Add A Shop Connector Class to Connect the MainApp to the DataStore
+
+# Add DataStore to App File:
+      import React, { Component } from "react";
+      import { DataStore from "./data/DataStore";
+      import { Provider } from "react-redux";
+
+      export default class App extends Component {
+          render() {
+              return (
+                        <Provider store={ DataStore }>
+                             ... Content
+                         </Provider>
+                      )
+           }
+       }
+                     
+   
+                         
+      
         
