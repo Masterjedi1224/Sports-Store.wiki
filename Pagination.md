@@ -72,4 +72,54 @@
                
          }
       }
+
+# Update Components Connector - Connects Components to the Data Store:
+##      Components Connector:
+    import React, { Component } from "react";
+    import { Switch, Route, Redirect } from "react-router-dom";
+    import { connect } from "react-redux";
+    import { loadData } from "../data/ActionCreators";
+    import { DataTypes } from "../data/Types";
+    import { Shop } from "./Shop";
+    **import { DataGetter } from "../data/DataGetter";**
+
+    const mapStateToProps = ( dataStore ) => ({
+        ...dataStore
+    });
+
+    const mapDispatchToProps = {
+       loadData
+    }
+
+    class RouteSwitcher extends Component {
+           render() {
+               return 
+                    (
+                      <Switch>
+                          **<Redirect **
+                               **from = "shop/products/:category"**
+                               **to = "/shop/products/:category/1**
+                               **exact = { true }**
+                           **/>**
+                           <Route 
+                               path={ "/shop/products/:category/:page" }
+                               render={ (routeProps ) =>
+                                    **<DataGetter { ...this.props } { ...routeProps }>**
+                                       **<Shop { ...this.props } { ...routeProps } />**
+                                    **</DataGetter>**
+                               }
+                             />
+                             **<Redirect to="shop/products/all/1" />**
+                     </Switch>
+
+                 )
+             }
+
+          componentDidMount () {
+                this.props.loadData( DataTypes.CATEGORIES );
+          }
+    }
+
+    export const ComponentConnector = connect( mapStateToProps, mapDispatchToProps )( RouteSwitcher);
+
       
