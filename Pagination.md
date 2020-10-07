@@ -45,7 +45,7 @@
       }
 
 # Create a Data Getter File - to get the current urls parameters and compare it with the Data Stores data:
-##       Data Getter File: 
+##       Data Getter: 
      import React, { Component } from "react";
      import { DataTypes } from "./Types";
 
